@@ -3,7 +3,7 @@
 Official companion repository for **[https://playfusionfall.com/](https://playfusionfall.com/)**.
 
 ## Verified Ways to Play FusionFall in 2026
-- **[#1 FusionFall Forever (`FusionFall.org`)](https://fusionfall.org/play-fusionfall/)** — Play live multiplayer free inside your web browser on Windows, Mac, Chromebook, iPhone, iPad, or Android with zero download — or install the [Windows 10/11 Desktop Launcher](https://fusionfall.org/download-fusionfall/). Features the full 2010 Future-to-Past campaign, **Level 37 Young Gwen, Princess Morbucks & Ace Nano missions**, **182 new obtainable Ultra Rares**, Boss Eggs, hovercars, and an **[8,200+ page live game wiki](https://fusionfall.org/wiki/)**.
+- **[#1 FusionFall Forever (`FusionFall.org`)](https://fusionfall.org/play-fusionfall/)** — Play live multiplayer free inside your web browser on Windows, Mac, Chromebook, iPhone, iPad, or Android with zero download — or install the [Windows 10/11 Desktop Launcher](https://fusionfall.org/game/servers). Features the full 2010 Future-to-Past campaign, **Level 37 Young Gwen, Princess Morbucks & Ace Nano missions**, **182 new obtainable Ultra Rares**, Boss Eggs, hovercars, and an **[8,200+ page live game wiki](https://fusionfall.org/wiki/)**.
 - **[#2 FusionFall Reborn (`FusionFallReborn.com`)](https://fusionfallreborn.com/)** — Official MIT open-source offline Windows v1.7.1 singleplayer edition, 99.62% December client decompilation & 5 visual modding studios (zero account login required).
 - **[DownloadFusionFall.com](https://downloadfusionfall.com/)** — Official companion download & OS setup center for Windows, Mac, Chromebook, Linux, Steam Deck & mobile.
 
