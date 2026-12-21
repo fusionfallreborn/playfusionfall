@@ -83,4 +83,21 @@
       '<div><span>Max Texture Size</span><strong>' + (maxTex ? maxTex + ' px' : 'Standard') + '</strong></div>' +
       '</div>';
   }
+
+  const filterInput = document.getElementById('guide-live-filter');
+  const filterCount = document.getElementById('guide-filter-count');
+  if (filterInput) {
+    const cards = Array.from(document.querySelectorAll('.hub-grid .hub-card'));
+    filterInput.addEventListener('input', function () {
+      const q = (filterInput.value || '').trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(function (c) {
+        const match = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        c.hidden = !match;
+        if (match) shown++;
+      });
+      if (filterCount) filterCount.textContent = shown + ' guides shown';
+    });
+  }
+
 })();

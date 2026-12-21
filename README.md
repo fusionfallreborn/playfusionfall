@@ -1,4 +1,4 @@
-# PlayFusionFall.com — Cartoon Network Universe: FusionFall Visual Player Hub
+# PlayFusionFall.com — FusionFall Visual Player Hub
 
 Official companion repository for **[https://playfusionfall.com/](https://playfusionfall.com/)**.
 
