@@ -1,49 +1,55 @@
 (function () {
-  // 1. Mobile Hamburger Menu Toggle
-  const toggle = document.getElementById('mobile-menu-btn');
+  const menuBtn = document.getElementById('mobile-menu-btn');
   const nav = document.getElementById('primary-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', function () {
       const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
 
-  // 2. Interactive Server Filter Pills
-  const btns = document.querySelectorAll('[data-filter-btn]');
-  const cards = document.querySelectorAll('[data-server-tags]');
-  btns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      btns.forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      const tag = btn.getAttribute('data-filter-btn');
-      cards.forEach(function (c) {
-        const tags = (c.getAttribute('data-server-tags') || '').split(',');
-        c.style.display = (tag === 'all' || tags.indexOf(tag) !== -1) ? '' : 'none';
-      });
+  const slides = Array.from(document.querySelectorAll('[data-spot-slide]'));
+  const thumbs = Array.from(document.querySelectorAll('[data-spot-thumb]'));
+  const countEl = document.getElementById('spot-count');
+  const prevBtn = document.getElementById('spot-prev');
+  const nextBtn = document.getElementById('spot-next');
+  const stage = document.getElementById('spot-stage');
+  if (slides.length > 1) {
+    let idx = 0;
+    let timer = null;
+    const show = function (n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.hidden = (i !== idx); });
+      thumbs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
+      if (countEl) countEl.textContent = (idx + 1) + ' / ' + slides.length;
+    };
+    thumbs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
     });
-  });
+    if (prevBtn) prevBtn.addEventListener('click', function () { show(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { show(idx + 1); });
+    const startAuto = function () {
+      clearInterval(timer);
+      timer = setInterval(function () { show(idx + 1); }, 5500);
+    };
+    startAuto();
+    if (stage) {
+      stage.addEventListener('mouseenter', function () { clearInterval(timer); });
+      stage.addEventListener('mouseleave', startAuto);
+    }
+  }
 
-  // 3. Real Client-Side Browser HTTPS Status Check
-  const probes = document.querySelectorAll('[data-live-probe]');
-  probes.forEach(function (el) {
-    const url = el.getAttribute('data-live-probe');
-    if (!url) return;
+  const probeEl = document.querySelector('[data-fforg-probe]');
+  if (probeEl) {
     const t0 = performance.now();
-    const ctrl = new AbortController();
-    const timer = setTimeout(function () { ctrl.abort(); }, 6500);
-    fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal })
+    fetch('https://fusionfall.org/favicon.ico', { mode: 'no-cors', cache: 'no-store' })
       .then(function () {
-        clearTimeout(timer);
         const ms = Math.max(8, Math.round(performance.now() - t0));
-        el.innerHTML = '<span class="pulse-dot"></span> Online · ' + ms + ' ms';
+        probeEl.innerHTML = '<span class="dot-live"></span>FusionFall.org Live 24/7 · ' + ms + ' ms';
       })
-      .catch(function () {
-        clearTimeout(timer);
-      });
-  });
+      .catch(function () {});
+  }
 
-  // 4. Instant Device & Browser 3D Readiness Check (on /device-check/)
   const diagBox = document.getElementById('ff-device-benchmark');
   if (diagBox) {
     let gl2 = false, gpu = 'Standard Graphics Adapter', maxTex = 0;
@@ -60,9 +66,9 @@
     const wasm = typeof WebAssembly === 'object' && typeof WebAssembly.instantiate === 'function';
     const cores = navigator.hardwareConcurrency || '4+';
     const ua = navigator.userAgent || '';
-    let os = 'Modern Desktop / Device';
+    let os = 'Desktop / Modern OS';
     if (/CrOS/.test(ua)) os = 'Chromebook (ChromeOS)';
-    else if (/Android/.test(ua)) os = 'Android Phone / Tablet';
+    else if (/Android/.test(ua)) os = 'Android';
     else if (/iPhone|iPad|iPod/.test(ua)) os = 'iPhone / iPad';
     else if (/Mac OS X/.test(ua)) os = 'Mac (macOS)';
     else if (/Windows/.test(ua)) os = 'Windows PC';
@@ -71,15 +77,10 @@
     const ready = gl2 && wasm;
     diagBox.innerHTML =
       '<div class="meta-kv">' +
-      '<div><span>Your Device</span><strong>' + os + ' (' + cores + ' CPU threads)</strong></div>' +
-      '<div><span>3D Browser Support</span><strong>' + (ready ? 'Ready for Instant 60 FPS Browser Play!' : 'Turn On Browser Hardware Acceleration') + '</strong></div>' +
-      '<div><span>Graphics Card</span><strong>' + String(gpu).replace(/[<>&]/g, '') + '</strong></div>' +
-      '<div><span>Max Texture Detail</span><strong>' + (maxTex ? maxTex + ' px' : 'Standard') + '</strong></div>' +
-      '</div>' +
-      '<p style="margin:8px 0 0;color:#beff47;font-weight:700;">' +
-      (ready
-        ? 'Great news: Your device can launch FusionFall Forever right inside this browser at FusionFall.org with zero download required!'
-        : 'Tip: Enable Hardware Acceleration in your browser settings, or install the Windows Desktop Launcher on FusionFall.org.') +
-      '</p>';
+      '<div><span>Detected Device</span><strong>' + os + ' (' + cores + ' threads)</strong></div>' +
+      '<div><span>Browser 3D Status</span><strong>' + (ready ? 'Ready for 60 FPS Browser Play on FusionFall.org' : 'Enable Hardware Acceleration') + '</strong></div>' +
+      '<div><span>Graphics Renderer</span><strong>' + String(gpu).replace(/[<>&]/g, '') + '</strong></div>' +
+      '<div><span>Max Texture Size</span><strong>' + (maxTex ? maxTex + ' px' : 'Standard') + '</strong></div>' +
+      '</div>';
   }
 })();
